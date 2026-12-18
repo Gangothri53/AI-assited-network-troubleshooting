@@ -1,0 +1,114 @@
+/* =========================================
+   NetSageAI - Main Theme
+   ========================================= */
+
+.stApp {
+    background: #0b1120;
+    color: #e5e7eb;
+}
+
+.block-container {
+    max-width: 1400px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+/* ---------- Header ---------- */
+
+header[data-testid="stHeader"] {
+    background: transparent;
+}
+
+/* ---------- Sidebar ---------- */
+
+section[data-testid="stSidebar"] {
+    background: #111827;
+    border-right: 1px solid #263244;
+}
+
+section[data-testid="stSidebar"] * {
+    color: #e5e7eb;
+}
+
+/* ---------- Headings ---------- */
+
+h1, h2, h3 {
+    color: #f8fafc !important;
+}
+
+/* ---------- Normal text ---------- */
+
+p {
+    color: #cbd5e1;
+}
+
+/* ---------- Input labels ---------- */
+
+label {
+    color: #cbd5e1 !important;
+}
+
+/* ---------- Text input ---------- */
+
+div[data-baseweb="input"] {
+    background: #111827 !important;
+    border: 1px solid #334155 !important;
+    border-radius: 8px !important;
+}
+
+div[data-baseweb="input"] input {
+    color: #f8fafc !important;
+    background: transparent !important;
+}
+
+div[data-baseweb="input"] input::placeholder {
+    color: #64748b !important;
+}
+
+/* ---------- Text areas ---------- */
+
+div[data-baseweb="textarea"] {
+    background: #111827 !important;
+    border: 1px solid #334155 !important;
+    border-radius: 8px !important;
+}
+
+div[data-baseweb="textarea"] textarea {
+    color: #f8fafc !important;
+    background: transparent !important;
+    caret-color: #ffffff !important;
+}
+
+div[data-baseweb="textarea"] textarea::placeholder {
+    color: #64748b !important;
+}
+
+/* ---------- Focus effect ---------- */
+
+div[data-baseweb="input"]:focus-within,
+div[data-baseweb="textarea"]:focus-within {
+    border-color: #38bdf8 !important;
+}
+
+/* ---------- Button ---------- */
+
+.stButton > button {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+    padding: 0.65rem 1rem;
+}
+
+.stButton > button:hover {
+    background: #1d4ed8;
+    border-color: #60a5fa;
+}
+
+/* ---------- Code output ---------- */
+
+.stCodeBlock {
+    border-radius: 8px;
+}

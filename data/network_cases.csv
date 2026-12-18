@@ -1,0 +1,51 @@
+﻿Case_ID,Category,Problem,Symptoms,Command_Output,Root_Cause,OSI_Layer,Severity,Fix,Next_Command
+1,DHCP,No IP Address,169.254.x.x APIPA,ipconfig,DHCP Server Down,7,High,Restart DHCP Server,show ip dhcp binding
+2,DHCP,Cannot obtain IP,DHCP timeout,show ip dhcp pool,DHCP Pool Exhausted,7,High,Increase DHCP Pool,show ip dhcp binding
+3,DHCP,Wrong IP Assigned,Different subnet,ipconfig,Wrong DHCP Scope,7,Medium,Correct DHCP Scope,show run
+4,DNS,Cannot open websites,Ping by IP works,nslookup,DNS Server Down,7,Medium,Configure DNS,show hosts
+5,DNS,DNS lookup fails,Unknown host,nslookup,Wrong DNS Address,7,Medium,Update DNS Server,ipconfig /all
+6,Routing,No Internet,Gateway missing,show ip route,Missing Default Route,3,High,Configure Default Route,show run
+7,Routing,Cannot ping remote network,Destination unreachable,show ip route,Missing Static Route,3,High,Add Static Route,show ip route
+8,Routing,Wrong route selected,Traffic looping,show ip route,Incorrect Metric,3,Medium,Adjust Route Metric,show ip protocols
+9,VLAN,PCs cannot communicate,Ping fails,show vlan brief,Wrong VLAN Assignment,2,Medium,Assign Correct VLAN,show interfaces switchport
+10,VLAN,VLAN not working,Hosts isolated,show vlan brief,VLAN Not Created,2,Medium,Create VLAN,show vlan
+11,Trunk,Inter-VLAN fails,Only same VLAN works,show interfaces trunk,Trunk Disabled,2,High,Enable Trunk,show interfaces trunk
+12,Trunk,Native VLAN mismatch,CDP warning,show interfaces trunk,Native VLAN Mismatch,2,Medium,Match Native VLAN,show cdp neighbors detail
+13,STP,Slow convergence,Temporary outage,show spanning-tree,STP Recalculation,2,Low,Optimize STP,show spanning-tree
+14,STP,Port blocked,Red LED,show spanning-tree,STP Blocking Port,2,Low,Review STP Topology,show spanning-tree interface
+15,Switching,MAC not learned,Flooding,show mac address-table,MAC Table Empty,2,Medium,Check Switch Port,show mac address-table
+16,Switching,Duplicate MAC,Connectivity issues,show mac address-table,MAC Flapping,2,Medium,Check Cabling,show logging
+17,ACL,Cannot access server,HTTP blocked,show access-lists,ACL Deny Rule,3,High,Modify ACL,show run
+18,ACL,Ping blocked,ICMP denied,show access-lists,ACL Blocks ICMP,3,Medium,Permit ICMP,show access-lists
+19,NAT,Internet unavailable,Private IP only,show ip nat translations,NAT Not Configured,3,High,Configure NAT,show run
+20,NAT,Translation missing,No dynamic entry,show ip nat translations,ACL Missing in NAT,3,High,Update NAT ACL,show ip nat statistics
+21,OSPF,Neighbor not forming,No adjacency,show ip ospf neighbor,Area Mismatch,3,High,Correct Area ID,show run
+22,OSPF,Routes missing,Partial routing,show ip route ospf,Passive Interface,3,Medium,Disable Passive Interface,show ip protocols
+23,OSPF,No neighbors,No Hello packets,show ip ospf interface,Authentication Mismatch,3,High,Match Authentication,show run
+24,EIGRP,Neighbor down,Routes missing,show ip eigrp neighbors,AS Number Mismatch,3,High,Correct AS Number,show run
+25,EIGRP,Route not learned,Missing network,show ip protocols,Missing Network Statement,3,Medium,Add Network Statement,show run
+26,Interface,Interface down,Red status,show ip interface brief,Administratively Down,1,High,no shutdown,show interfaces
+27,Interface,Link unstable,Frequent disconnects,show interfaces,Duplex Mismatch,1,Medium,Match Duplex,show interfaces
+28,Interface,Slow speed,Performance issues,show interfaces,Speed Mismatch,1,Medium,Configure Speed,show interfaces
+29,IPv4,Cannot ping gateway,Timeout,ipconfig,Wrong Default Gateway,3,High,Correct Gateway,ipconfig /all
+30,IPv4,Network unreachable,Wrong subnet,ipconfig,Incorrect Subnet Mask,3,High,Correct Subnet Mask,ipconfig
+31,IPv6,IPv6 ping fails,No connectivity,show ipv6 interface,IPv6 Disabled,3,Medium,Enable IPv6,show ipv6 route
+32,IPv6,Wrong IPv6 gateway,No external access,show ipv6 route,Gateway Misconfigured,3,Medium,Correct Gateway,show ipv6 interface
+33,Wireless,WiFi unavailable,SSID missing,show wireless,SSID Disabled,2,Medium,Enable SSID,show wireless
+34,Wireless,Authentication failed,Cannot join WiFi,show wireless security,Wrong WPA Key,2,Medium,Update Password,show run
+35,Security,Port disabled,Port-security violation,show port-security,Port Security Enabled,2,Medium,Clear Violation,show port-security
+36,Security,Login failure,AAA rejects user,show aaa sessions,AAA Misconfiguration,7,High,Fix AAA Config,show run
+37,Cable,No connectivity,Interface down,show interfaces,Cable Disconnected,1,High,Reconnect Cable,show interfaces
+38,Cable,CRC errors,Packet drops,show interfaces,Faulty Cable,1,Medium,Replace Cable,show interfaces
+39,DHCP,Some PCs receive IP,Others fail,show ip dhcp binding,Address Conflict,7,Medium,Resolve Conflict,show ip dhcp conflict
+40,Routing,Intermittent routing,Random failures,show ip route,Route Flapping,3,Medium,Stabilize Routing,show logging
+41,VLAN,Voice VLAN not working,IP phone offline,show vlan brief,Voice VLAN Missing,2,Medium,Configure Voice VLAN,show interfaces switchport
+42,DNS,Email server unreachable,Mail fails,nslookup,MX Record Missing,7,Medium,Update DNS Records,nslookup
+43,ACL,FTP blocked,FTP timeout,show access-lists,ACL Blocks FTP,4,Medium,Permit FTP,show access-lists
+44,NAT,Only one PC accesses Internet,Others fail,show ip nat translations,PAT Misconfiguration,3,High,Configure PAT,show run
+45,OSPF,One router isolated,Neighbor missing,show ip ospf neighbor,Hello Timer Mismatch,3,Medium,Match Hello Timers,show ip ospf interface
+46,Routing,Remote server unreachable,Ping timeout,show ip route,Interface Shutdown,3,High,Enable Interface,show ip interface brief
+47,STP,Broadcast storm,High CPU,show spanning-tree,Loop Due to STP Failure,2,High,Restore STP,show spanning-tree
+48,Switching,Unknown unicast flooding,Network slowdown,show mac address-table,MAC Aging Issue,2,Low,Adjust Aging Timer,show mac address-table
+49,Mixed (Complex),Cannot access Internet and DNS,"Ping by IP fails, websites fail",show ip route + nslookup,Missing Default Route (AI may confuse with DNS),3,High,Configure Default Route,show ip route
+50,Mixed (Complex),Inter-VLAN communication fails,"Some VLANs work, others don't",show vlan brief + show interfaces trunk,Trunk Misconfiguration (AI may confuse with VLAN mismatch),2,High,Correct Trunk Configuration,show interfaces trunk
